@@ -7,7 +7,7 @@ project:
   language:     "SystemVerilog"
   clock_hz:     25175000
 
-  # How many tiles your design occupies? A single tile is about 167x108 uM.
+  # How many tiles your design occupies? A single tile is about 340x160 uM.
   tiles: "1x1"
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:

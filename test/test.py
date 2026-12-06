@@ -41,7 +41,9 @@ async def test_cpu_full(dut):
     # --- 1. Reset ---
     dut.ena.value = 1
     dut.ui_in.value = 0
-    dut.uio_in.value = 0
+    # Live mode (opcode 0) during/after reset: in program mode the CPU would fetch from the
+    # uninitialised RAM, which is X in gate-level simulation (GF180) and random on silicon.
+    dut.uio_in.value = make_uio(opcode=0, vga=0, live=1)
     dut.rst_n.value = 0
     await ClockCycles(dut.clk, 5)
     dut.rst_n.value = 1

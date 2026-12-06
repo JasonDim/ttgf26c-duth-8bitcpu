@@ -2,7 +2,7 @@
 
 # 8-bit Custom CPU (`tt_um_theovoltsis_cpu`)
 
-An 8-bit Von Neumann CPU implemented in SystemVerilog for **Tiny Tapeout (SKY130A, 1×1 tile)**, featuring a signed ALU, 16-byte RAM, Live and Program execution modes, an integrated TinyVGA controller, and a custom GDSII macro (`thv_art`).
+An 8-bit Von Neumann CPU implemented in SystemVerilog for **Tiny Tapeout (GF180MCU `gf180mcuD`, TTGF26c, 1×1 tile)**, featuring a signed ALU, 16-byte RAM, Live and Program execution modes, an integrated TinyVGA controller, and a custom GDSII macro (`thv_art`).
 
 - **Read the full project documentation:** [docs/info.md](docs/info.md)
 - **Technical Report (PDF):** Available in the `docs/` directory.
@@ -18,7 +18,7 @@ An 8-bit Von Neumann CPU implemented in SystemVerilog for **Tiny Tapeout (SKY130
   - **Live Mode (`uio_in[0] = 1`):** Direct execution using input switches (`ui_in`) and opcode (`uio_in[6:3]`)
   - **Program Mode (`uio_in[0] = 0`):** Sequential instruction execution from internal 16-byte RAM
 - **Video Output (`uio_in[1] = 1`):** Integrated TinyVGA controller (640×480 @ 60 Hz) multiplexed on `uo_out[7:0]`
-- **Technology & Area:** SKY130A PDK, `1×1` tile (including custom `thv_art` macro)
+- **Technology & Area:** GF180MCU (`gf180mcuD`) PDK, `1×1` tile (including custom `thv_art` macro, ported to GF180 Metal4 in `macros/gf180/`)
 - **Target Clock Frequency:** 25.175 MHz (VGA standard; STA verified at 40 ns clock period)
 
 ---
@@ -48,7 +48,7 @@ An 8-bit Von Neumann CPU implemented in SystemVerilog for **Tiny Tapeout (SKY130
 │   ├── alu.sv                     # 8-bit signed ALU with overflow detection
 │   ├── ram.sv                     # 16-byte internal RAM
 │   ├── vga_out.sv                 # TinyVGA 640×480 @ 60 Hz controller
-│   └── config.json                # LibreLane / OpenLane SKY130A configuration
+│   └── config.json                # LibreLane GF180MCU (gf180mcuD) configuration
 ├── macros/
 │   ├── thv_art.gds                # Custom GDSII artwork macro
 │   └── thv_art.lef                # Custom LEF abstract

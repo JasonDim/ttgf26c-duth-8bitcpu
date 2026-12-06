@@ -48,6 +48,31 @@ Each instruction in RAM is 8 bits wide: `[7:4] = Opcode`, `[3:0] = Address`.
 
 *Note: In Live mode, `B = ui_in[7:0]`. In Program mode, `B = RAM[IR[3:0]]`.*
 
+## Start-up and initialisation (required on silicon)
+
+The 16-byte RAM has **no reset**: after power-up its contents are random. Live mode never reads the RAM, so it is
+always deterministic. Program mode executes whatever the RAM contains, so **all 16 addresses must be written before
+the first run**. The procedure below was verified at RTL (50 random power-up RAM contents) and with four-state
+gate-level simulation of the GF180 netlist (every RAM bit unknown at power-up). Both give deterministic results:
+
+1. Set `uio_in[0] = 1` (Live), opcode `1101` (NOP) on `uio_in[6:3]`, then pulse `rst_n` low for at least 2 clock cycles.
+2. Write **every** address `0`–`15` with `LOAD value` (`0101`) followed by `STORE address` (`0110`).
+   Put `0x00` (CLR) at **address 0** and start the program at address 1.
+   Fill unused addresses with `0xF0` (HALT).
+3. Set opcode `1101` (NOP). Hold `rst_n = 0`, set `uio_in[0] = 0` (Program mode), then release `rst_n`.
+   The program starts at address 0. Address 0 holds CLR, so the start is identical even if the reset release
+   or the mode change happens close to a clock edge.
+
+Rules for driving the inputs:
+- In Live mode the selected opcode is executed on **every** clock edge. With a free-running clock
+  (25.175 MHz), apply only idempotent operations (`LOAD`, `STORE`, `NOP`, `AND`/`OR` with the same data).
+  Use single-step (manual) clocking for `ADD`/`SUB`/`INC`/`DEC`/shifts in Live mode.
+- Change one input group at a time (data/address on `ui_in`, opcode, mode). Keep data and address stable
+  while an opcode other than NOP is applied. Return to NOP before changing them.
+- External timing at 25.175 MHz (GF180 static timing analysis, all corners, at the tile pins): inputs must be
+  stable up to about 38 ns before the capturing clock edge and about 1 ns after it. In practice, change inputs
+  at least two clock cycles before they are used, or use manual clocking.
+
 ## How to test
 
 ### 1. Live Mode Test
@@ -70,8 +95,8 @@ Example program (`25 + 17 = 42`):
 - `RAM[11]` = `17`
 
 After loading the bytes above:
-1. Issue `CLR` (`opcode = 0000`) in Live mode so `A = 0`.
-2. Switch to Program Mode by setting `uio_in[0] = 0` (`live = 0`).
+1. Write all other addresses as described in *Start-up and initialisation* above (`0xF0` = HALT).
+2. Issue `CLR` (`opcode = 0000`) in Live mode so `A = 0`, then NOP, then switch to Program Mode (`uio_in[0] = 0`) while `rst_n` is held low, and release `rst_n`.
 3. Clock the CPU for at least 6 cycles -> `uo_out` outputs `42` (`0x2A`) and remains latched at `HALT`.
 
 ### 3. TinyVGA Mode Test
