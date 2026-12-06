@@ -2,6 +2,25 @@
 
 # 8-bit Custom CPU (`tt_um_theovoltsis_cpu`)
 
+> ## Original student project: GF180MCU adaptation
+> This project was originally designed and developed by **Theodoros Voltsis** as part of the Integrated Circuit Design
+> course at Democritus University of Thrace, Greece.
+>
+> The original design and intellectual contributions belong to the credited student authors.
+>
+> This repository contains the GF180MCU / TTGF26c adaptation, physical implementation and verification of their
+> original design, coordinated by Iason Dimopoulos at the DUTh-FET Lab.
+>
+> The original student RTL has been preserved without functional modifications.
+>
+> **Original repository: [thvoltsis/8bitcpu-v1](https://github.com/thvoltsis/8bitcpu-v1)** (the students' original academic work). This repository is a
+> maintained GF180 adaptation, not a replacement for it. See [AUTHORS.md](AUTHORS.md) for full attribution.
+>
+> GF180 operating frequency: **25.175 MHz** (1x1 tile) · Verification summary: [verification/](verification/README.md)
+
+> **Required operating conditions:** Clock 25.175 MHz (VGA). The RAM is not reset: the documented start-up/RAM-initialisation procedure is required before Program mode; Live-mode opcodes execute on every clock. See OPERATING_CONDITIONS.md and docs/info.md.
+
+
 An 8-bit Von Neumann CPU implemented in SystemVerilog for **Tiny Tapeout (GF180MCU `gf180mcuD`, TTGF26c, 1×1 tile)**, featuring a signed ALU, 16-byte RAM, Live and Program execution modes, an integrated TinyVGA controller, and a custom GDSII macro (`thv_art`).
 
 - **Read the full project documentation:** [docs/info.md](docs/info.md)
