@@ -1,25 +1,25 @@
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
+![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg)
 
-# 8-bit Custom CPU (`tt_um_theovoltsis_cpu`)
+# 8-bit Custom CPU with TinyVGA
 
-> ## Original student project: GF180MCU adaptation
-> This project was originally designed and developed by **Theodoros Voltsis** as part of the Integrated Circuit Design
-> course at Democritus University of Thrace, Greece.
->
-> The original design and intellectual contributions belong to the credited student authors.
->
-> This repository contains the GF180MCU / TTGF26c adaptation, physical implementation and verification of their
-> original design, coordinated by Iason Dimopoulos at the DUTh-FET Lab.
->
-> The original student RTL has been preserved without functional modifications.
->
-> **Original repository: [thvoltsis/8bitcpu-v1](https://github.com/thvoltsis/8bitcpu-v1)** (the students' original academic work). This repository is a
-> maintained GF180 adaptation, not a replacement for it. See [AUTHORS.md](AUTHORS.md) for full attribution.
->
-> GF180 operating frequency: **25.175 MHz** (1x1 tile) · Verification summary: [verification/](verification/README.md)
+An 8-bit Von Neumann CPU with signed ALU, 16-byte RAM, Live/Program modes, and TinyVGA output
 
-> **Required operating conditions:** Clock 25.175 MHz (VGA). The RAM is not reset: the documented start-up/RAM-initialisation procedure is required before Program mode; Live-mode opcodes execute on every clock. See OPERATING_CONDITIONS.md and docs/info.md.
+- **Contributors:** Theodoros Voltsis ([@thvoltsis](https://github.com/thvoltsis))
+- **Top module:** `tt_um_theovoltsis_cpu`
+- **Technology:** GF180MCU (`gf180mcuD`)
+- **Shuttle:** Tiny Tapeout TTGF26c
+- **Tiles:** 1x1
+- **Clock:** 25.175 MHz
+- **Documentation:** [docs/info.md](docs/info.md)
+- **3D viewer:** https://jasondim.github.io/ttgf26c-duth-8bitcpu/
+- **GF180 verification:** [verification/](verification/README.md)
+- **Original repository:** [thvoltsis/8bitcpu-v1](https://github.com/thvoltsis/8bitcpu-v1)
 
+> **Operating requirement:** the 16-byte RAM is not reset. Initialise all 16 addresses before Program mode, as described in [OPERATING_CONDITIONS.md](OPERATING_CONDITIONS.md) and [docs/info.md](docs/info.md). In Live mode the opcode executes on every clock edge.
+
+*Historical note:* the technical report `Voltsis_Theodoros.pdf` describes the original SKY130 implementation. The final GF180MCU results are in [verification/](verification/README.md).
+
+---
 
 An 8-bit Von Neumann CPU implemented in SystemVerilog for **Tiny Tapeout (GF180MCU `gf180mcuD`, TTGF26c, 1×1 tile)**, featuring a signed ALU, 16-byte RAM, Live and Program execution modes, an integrated TinyVGA controller, and a custom GDSII macro (`thv_art`).
 

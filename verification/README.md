@@ -1,7 +1,7 @@
 # Verification summary: 8-bit Custom CPU with TinyVGA (`tt_um_theovoltsis_cpu`)
 
 GF180MCU (`gf180mcuD`, `gf180mcu_fd_sc_mcu7t5v0`), Tiny Tapeout TTGF26c, 1x1 tile, **25.175 MHz**.
-Local sign-off (DUTh-FET Lab, 2026-12-07): **CONDITIONAL GO**. Verified design commit: `e7a52cf1100ee8737ff19262b7888dd6f4539e1c`
+Local sign-off (DUTh-FET Lab, 2026-12-07): **CONDITIONAL GO**. Verified design commit: `2f96ff5047e1c60bf9247d26f9e4b10ffaa4a7d6`
 (this publication commit adds documentation only).
 
 | Check | Result |
